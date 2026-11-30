@@ -1,28 +1,30 @@
 # verbose-raylib
 
-Idiomatic **VerBose-Lang** (`v0.6.0+`) + C ABI wrapper for **Raylib 5.x / 6.x** featuring modular bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, a Raylib 5.x/6.x compatibility shim, a headless mock for CI, and 3 graphical demos.
+A **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files!) idiomatic wrapper for **Raylib 5.x / 6.x** featuring modular ABI-verified bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, pure-VerBose compatibility helpers, a pure-VerBose headless mock for CI, and 3 graphical demos.
 
 ## Layout
 
 ```text
 verbose-raylib/
 ├── src/
-│   ├── raylib.vb             # Single umbrella Include entry point
-│   ├── raylib_types.vb       # ABI-verified Raylib structs & enums
-│   ├── raylib_ffi.vb         # Native C FFI Declare bindings (2D, 3D, Input, Audio, Textures)
-│   ├── raylib_colors.vb      # Palette constructors (RlRgb, RlRgba, RlHsv, RlCyan, ...)
-│   ├── raylib_math.vb        # Pure-VerBose Vector2 / Vector3 / Rectangle math
-│   └── raylib_gfx.vb         # High-level lifecycle, orbital camera, glow, HUD & UI helpers
-├── csrc/
-│   ├── verbose_raylib_shim.c # Lightweight Raylib 5.x / 6.x C shim & ABI sizeof helpers
-│   └── headless_mock.c       # Complete headless mock backend for GPU-less testing & CI
+│   ├── raylib.vb              # Single umbrella Include entry point
+│   ├── raylib_types.vb        # ABI-verified Raylib structs & enums
+│   ├── raylib_ffi.vb          # Native C FFI Declare bindings (2D, 3D, Input, Audio, Textures, rlgl)
+│   ├── raylib_shim.vb         # Pure-VerBose compatibility helpers, dropped-file polling & ABI sizes
+│   ├── raylib_colors.vb       # Palette constructors (RlRgb, RlRgba, RlHsv, RlCyan, ...)
+│   ├── raylib_math.vb         # Pure-VerBose Vector2 / Vector3 / Rectangle math
+│   └── raylib_gfx.vb          # High-level lifecycle, orbital camera, glow, HUD & UI helpers
 ├── demos/
-│   ├── 01_particle_arena.vb  # 400 Arena-backed gravity/vortex particles with glow trails
-│   ├── 02_solar_system_3d.vb # Interactive 3D solar system with orbital camera & asteroid belt
-│   └── 03_arcade_breakout.vb # Complete Breakout game using Match ... With & collision FFI
+│   ├── 01_particle_arena.vb   # 400 Arena-backed gravity/vortex particles with glow trails
+│   ├── 02_solar_system_3d.vb  # Interactive 3D solar system with orbital camera & asteroid belt
+│   └── 03_arcade_breakout.vb  # Complete Breakout game using Match ... With & collision FFI
 ├── tests/
+│   ├── mock/
+│   │   ├── raylib.vb          # Mock umbrella entry point for headless CI
+│   │   └── raylib_mock.vb     # 100% pure-VerBose headless mock backend (no GPU/display needed)
 │   └── test_raylib_wrapper.vb # ABI sizeof() & math/collision Test/Assert suite
-├── verbose.toml              # Package manifest (for verbose-pkg / vpm)
+├── verbose.toml               # Package manifest (for verbose-pkg / vpm)
+├── CACHE.md                   # Project summary & full public API reference
 └── makefile
 ```
 
@@ -44,11 +46,21 @@ Public Function main() As Integer
 End Function
 ```
 
-Compile and run with system `libraylib`:
+Compile and run directly with system `libraylib` (zero custom C shims required):
 
 ```bash
-verbose app.vb -I src csrc/verbose_raylib_shim.c -lraylib -lm
+verbose app.vb -I src -lraylib -lm
 ```
+
+Or install via `vpm` (`verbose-pkg`):
+
+```bash
+vpm add verbose-raylib thetrung/verbose-raylib
+```
+
+## API Reference
+
+See **[CACHE.md](CACHE.md)** for the full list of accessible structs, enums, FFI bindings, and helper functions.
 
 ## Demos & Tests
 

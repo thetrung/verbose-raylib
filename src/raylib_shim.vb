@@ -1,5 +1,5 @@
 ' verbose-raylib — 100% Pure VerBose Compatibility & Utility Helpers (zero C shim!)
-' Uses VerBose v0.7.1 built-in Single()/Integer()/Byte() casts and native Raylib FFI.
+' Uses VerBose v0.13.0 built-in Single()/Integer()/Byte() casts and native Raylib FFI.
 
 Declare Function snprintf(buf As Pointer, sz As Long, fmt As Pointer, ...) As Integer
 

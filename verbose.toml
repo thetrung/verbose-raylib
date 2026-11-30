@@ -1,6 +1,6 @@
 [package]
 name = "verbose-raylib"
-version = "0.2.0"
+version = "0.2.1"
 description = "100% pure VerBose-Lang idiomatic wrapper for Raylib 5.x / 6.x (zero custom C files)"
 license = "MIT"
 repository = "https://github.com/thetrung/verbose-raylib"
