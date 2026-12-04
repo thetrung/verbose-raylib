@@ -1,6 +1,6 @@
 # verbose-raylib
 
-A **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files!) idiomatic wrapper for **Raylib 5.x / 6.x** featuring modular ABI-verified bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, pure-VerBose compatibility helpers, a pure-VerBose headless mock for CI, and 3 graphical demos.
+A **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files!) idiomatic wrapper for **Raylib 5.x / 6.x** featuring modular ABI-verified bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, pure-VerBose compatibility helpers, a pure-VerBose headless mock for CI, and 4 graphical demos.
 
 ## Layout
 
@@ -17,7 +17,8 @@ verbose-raylib/
 ├── demos/
 │   ├── 01_particle_arena.vb   # 400 Arena-backed gravity/vortex particles with glow trails
 │   ├── 02_solar_system_3d.vb  # Interactive 3D solar system with orbital camera & asteroid belt
-│   └── 03_arcade_breakout.vb  # Complete Breakout game using Match ... With & collision FFI
+│   ├── 03_arcade_breakout.vb  # Complete Breakout game using Match ... With & collision FFI
+│   └── 04_first_person_walk.vb  # First-person walk: WASD move, mouse look, jump & wall collisions
 ├── tests/
 │   ├── mock/
 │   │   ├── raylib.vb          # Mock umbrella entry point for headless CI
@@ -65,15 +66,16 @@ See **[CACHE.md](CACHE.md)** for the full list of accessible structs, enums, FFI
 ## Demos & Tests
 
 ```bash
-# Build all 3 graphical demos against system libraylib
+# Build all 4 graphical demos against system libraylib
 make demos
 
 # Run individual graphical demos
 make run-particles
 make run-solar
 make run-breakout
+make run-walk
 
-# Run headless test suite + all 3 demos headlessly (no display required)
+# Run headless test suite + all 4 demos headlessly (no display required)
 make test
 
 # Verify C ABI struct sizes directly against installed raylib.h / libraylib
