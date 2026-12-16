@@ -1,6 +1,6 @@
 # verbose-raylib
 
-A **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files!) idiomatic wrapper for **Raylib 5.x / 6.x** featuring modular ABI-verified bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, pure-VerBose compatibility helpers, a pure-VerBose headless mock for CI, and 4 graphical demos.
+A **100% pure VerBose-Lang** (`v0.18.3`, zero custom C files!) idiomatic wrapper for **Raylib 5.x / 6.x** featuring modular ABI-verified bindings, pure-VerBose 2D/3D vector & rectangle math, color palettes, orbital 3D camera helpers, immediate-mode HUD widgets, pure-VerBose compatibility helpers, a pure-VerBose headless mock for CI, and 4 graphical demos.
 
 ## Layout
 
